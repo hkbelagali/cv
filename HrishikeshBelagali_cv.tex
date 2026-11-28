@@ -32,6 +32,7 @@
 \let\oldhref\href
 \newcommand{\linkul}[1]{\setbox0\hbox{#1}\rlap{\textcolor{black!35}{\rule[-1.6pt]{\wd0}{0.3pt}}}\box0}
 \renewcommand{\href}[2]{\oldhref{#1}{\linkul{#2}}}
+\newcommand{\pubgroup}[1]{\par\vspace{1pt}\noindent{\small\textbf{\textit{#1}}}\par}
 
 
 \begin{document}
@@ -163,13 +164,23 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 \end{entrylist}
 \vspace*{-7pt}
 \cvsect{PUBLICATIONS \& PREPRINTS} 
-
+\vspace*{-8pt}
+\pubgroup{Published}
 \begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt]
-	\item \textbf{Hrishikesh Belagali}, Ryan LaRose, ``Propaq: A Python package for Heisenberg Propagation,'' \href{https://arxiv.org/abs/2609.07730}{\emph{arXiv:2609.07730 (2026)}}.
-	\item \textbf{Hrishikesh Belagali}, Thomas Van Camp, R. Pradeep, Sourin Das, Namit Anand, Ryan LaRose, ``Efficient classical simulation of large-scale unitary cluster Jastrow circuits,'' \href{https://arxiv.org/abs/2607.21337}{\emph{arXiv:2607.21337 (2026)}}. \\Submitted to \emph{Physical Review Letters} (revised manuscript under review).
-	\item \textbf{Hrishikesh Belagali}, Nitin Kumar Singh, Josh V. Vermaas, ``The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis},'' \href{https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1}{ChemRxiv:15004463 (2026)}. Revised manuscript in preparation for resubmission to \emph{The Journal of Physical Chemistry B}.
 	\item Kevin J. Sung, Inho Choi, Mirko Amico, Bartholomew Andrews, Esra Ayantuna, \textbf{Hrishikesh Belagali}, \emph{et al.}, ``ffsim: faster simulation of fermionic quantum circuits,'' \href{https://quantum-journal.org/papers/q-2026-11-27-2287/}{\emph{Quantum} \textbf{10}, 2287 (2026)}.
-	\item Nitin Kumar Singh, \textbf{Hrishikesh Belagali}, Josh V. Vermaas, ``PDLP5-Mediated Water Entry into Plant Aquaporin PIP1;4 Is Disrupted under Oxidative Conditions'', Manuscript in preparation.
+\end{enumerate}
+\pubgroup{Under Review}
+\begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt, resume]
+	\item \textbf{Hrishikesh Belagali}, Thomas Van Camp, R. Pradeep, Sourin Das, Namit Anand, Ryan LaRose, ``Efficient classical simulation of large-scale unitary cluster Jastrow circuits,'' \href{https://arxiv.org/abs/2607.21337}{\emph{arXiv:2607.21337 (2026)}}. Revised manuscript under review at \emph{Physical Review Letters}.
+\end{enumerate}
+\pubgroup{Preprints}
+\begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt, resume]
+	\item \textbf{Hrishikesh Belagali}, Ryan LaRose, ``Propaq: A Python package for Heisenberg Propagation,'' \href{https://arxiv.org/abs/2609.07730}{\emph{arXiv:2609.07730 (2026)}}.
+	\item \textbf{Hrishikesh Belagali}, Nitin Kumar Singh, Josh V. Vermaas, ``The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis},'' \href{https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1}{ChemRxiv:15004463 (2026)}. Revised manuscript in preparation for resubmission to \emph{The Journal of Physical Chemistry B}.
+\end{enumerate}
+\pubgroup{In Preparation}
+\begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt, resume]
+	\item Nitin Kumar Singh, \textbf{Hrishikesh Belagali}, Josh V. Vermaas, ``PDLP5-Mediated Water Entry into Plant Aquaporin PIP1;4 Is Disrupted under Oxidative Conditions.''
 \end{enumerate}
 \newpage
 \cvsect{CONFERENCES}
