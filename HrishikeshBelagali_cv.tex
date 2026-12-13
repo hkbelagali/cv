@@ -30,7 +30,8 @@
 % Same as \entry but without the trailing empty row; use for the last entry of the document
 \newcommand{\lastentry}[4]{\parbox[t]{0.15\textwidth}{\small #1}&\parbox[t]{0.85\textwidth}{\textbf{#2}\hfill{\footnotesize \textbf{\textcolor{black}{#3}}}\\#4}\\}
 \let\oldhref\href
-\newcommand{\linkul}[1]{\setbox0\hbox{#1}\rlap{\textcolor{black!35}{\rule[-1.6pt]{\wd0}{0.3pt}}}\box0}
+\definecolor{linknavy}{RGB}{20,50,110}
+\newcommand{\linkul}[1]{\setbox0\hbox{\textcolor{linknavy}{#1}}\rlap{\textcolor{linknavy!50}{\rule[-1.6pt]{\wd0}{0.3pt}}}\box0}
 \renewcommand{\href}[2]{\oldhref{#1}{\linkul{#2}}}
 \newcommand{\pubgroup}[1]{\par\vspace{1pt}\noindent{\textbf{\textit{#1}}}\par}
 
@@ -48,7 +49,7 @@
 	
 	\vspace{6pt}
 	
-	{\Large Undergraduate Research Assistant} % Career or current job title
+	% {\Large Undergraduate Research Assistant} % Career or current job title
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.2\textwidth} % 20% of the page width for the first row of icons
@@ -71,40 +72,26 @@
 %----------------------------------------------------------------------------------------
 
 \begin{minipage}[t]{0.46\textwidth}
-\cvsect{Summary}
+\cvsect{Research Interests}
 \vspace{-6pt}
-
-PhD applicant with research interests in quantum algorithms for time evolution, \emph{ab initio} and machine-learning molecular dynamics, fault-tolerant quantum compilation, and quantum error correction.
+\begin{itemize}[noitemsep,topsep=0pt,parsep=1pt,partopsep=0pt, leftmargin=7pt]
+	\item Quantum simulation algorithms
+	\item Quantum algorithms for quantum chemistry
+	\item Fault-tolerant quantum compilation
+	\item Quantum error correction
+	\item Quantum circuit simulation
+\end{itemize}
 \end{minipage}
 \hfill % Whitespace between
 \begin{minipage}[t]{0.465\textwidth}
     \cvsect{Skills}
-\\\begin{minipage}[t]{0.2\textwidth}
-        \textbf{Languages:}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.73\textwidth}
-      Python, Rust, C++, Tcl, \LaTeX
-    \end{minipage}
+    \\{\fontsize{9.5}{11.5}\selectfont
+    \begin{tabular}{@{}p{0.26\linewidth}@{\hspace{0.03\linewidth}}p{0.71\linewidth}@{}}
+        \textbf{Languages:} & \raggedright Python, Rust, C++, \LaTeX \tabularnewline[5pt]
+        \textbf{Packages:} & \raggedright Qiskit, Cirq, ffsim, quimb, NumPy, SciPy, JAX, PyTorch \tabularnewline[5pt]
+        \textbf{Tools:} & \raggedright Slurm, Git, xDSL\tabularnewline
+    \end{tabular}}
     \vspace{4mm}
-    
-    \begin{minipage}[t]{0.2\textwidth}
-        \textbf{Packages:}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.73\textwidth}
-	Qiskit, Cirq, NumPy, PyTorch, JAX, SciPy
-    \end{minipage}
-	\vspace{4mm}
-
-	\begin{minipage}[t]{0.2\textwidth}
-        \textbf{Software:}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.73\textwidth}
-    LAMMPS, OVITO, NAMD, VMD
-    \end{minipage}
-    \vspace{1mm}
 \end{minipage}
 
 %----------------------------------------------------------------------------------------
@@ -124,44 +111,6 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 \end{entrylist}
 
 % \vspace{-10pt}
-\cvsect{EXPERIENCE}
-\begin{entrylist}
-	\entry 
-	{2026--Present}
-	{Undergraduate Research Assistant} 
-	{MSU-Q \textmd{(Advisor: Prof.~Ryan LaRose)}}
-	{\vspace{-10pt}
-	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-		\item Developed fermionic backpropagation, an efficient classical method for simulating large-scale unitary cluster Jastrow circuits, combining new analytical
-		reductions with a GPU-accelerated implementation to achieve a 70-fold speedup for circuits with up to 77 qubits and 3,500 two-qubit gates.
-		\item Built \textit{propaq}, a Heisenberg propagation package achieving runtimes competitive with state-of-the-art simulators while offering greater customizability, enabling circuit simulations in arbitrary bases with support for custom noise and truncation policies.
-		\item Investigated unitary basis transformations for improving error correction code performance in the presence of biased noise.
-		\item Analyzed the use of the canonical polyadic decomposition for pre-processing chemistry Hamiltonians to reduce time evolution costs.
-	\end{itemize}
-	}
-	\entry
-	{2025--2026}
-	{Honors Research Scholar}
-	{MSU Honors College/MSU-Q \textmd{(Advisor: Prof.~Ryan LaRose)}}
-	{\vspace{-10pt}
-	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-	\item Developed a gateset-rotation algorithm for identifying unitary basis transformations to reduce non-Clifford synthesis cost for fault-tolerant quantum algorithms.
-	\item Investigated the utility of unitary basis transformations for Hamiltonian pre-processing in time evolution algorithms.
-	\end{itemize}
-	}
-	\entry 
-		{2024--Present}
-		{Undergraduate Research Assistant}
-		{Vermaas Lab, Plant Research Laboratory \textmd{(Advisor: Prof.~Josh Vermaas)}}
-		{\vspace{-10pt}
-		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-			\item Simulated the effects of butanol and isobutanol on \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis} membranes to characterize their impact on membrane dynamics.
-			\item Ran large-scale molecular dynamics simulations on high-performance computing clusters (40,000+ GPU hours and 30+\,TB of data) using NAMD.
-			\item Identified key membrane components contributing to alcohol tolerance through data analysis in Python, Tcl, and VMD.
-			\item Investigated the effect of the PDLP5 protein cap on water transport in PIP1;4 aquaporins via grid-steered molecular dynamics.
-		\end{itemize}
-		}
-\end{entrylist}
 \vspace*{-7pt}
 \cvsect{PUBLICATIONS \& PREPRINTS} 
 \vspace*{-8pt}
@@ -176,13 +125,51 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 \pubgroup{Preprints}
 \begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt, resume]
 	\item \textbf{Hrishikesh Belagali}, Ryan LaRose, ``Propaq: A Python package for Heisenberg Propagation,'' \href{https://arxiv.org/abs/2609.07730}{\emph{arXiv:2609.07730 (2026)}}.
-	\item \textbf{Hrishikesh Belagali}, Nitin Kumar Singh, Josh V. Vermaas, ``The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis},'' \href{https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1}{ChemRxiv:15004463 (2026)}. Revised manuscript in preparation for resubmission to \emph{The Journal of Physical Chemistry B}.
+	\item \textbf{Hrishikesh Belagali}, Nitin Kumar Singh, Josh V. Vermaas, ``The Nanoscale Impact of Cyclopropane Fatty Acids and Hopanoids on Alcohol Tolerance in \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis},'' \href{https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004463/v1}{ChemRxiv:15004463 (2026)}.
 \end{enumerate}
 \pubgroup{In Preparation}
 \begin{enumerate}[label={[\arabic*]}, noitemsep, topsep=0pt, parsep=2pt, partopsep=0pt, leftmargin=18pt, resume]
 	\item Nitin Kumar Singh, \textbf{Hrishikesh Belagali}, Josh V. Vermaas, ``PDLP5-Mediated Water Entry into Plant Aquaporin PIP1;4 Is Disrupted under Oxidative Conditions.''
 \end{enumerate}
-\newpage
+\cvsect{RESEARCH EXPERIENCE}
+\begin{entrylist}
+	\entry 
+	{2026--Present}
+	{Undergraduate Research Assistant} 
+	{MSU-Q \textmd{(Advisor: Prof.~Ryan LaRose)}}
+	{\vspace{-10pt}
+	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
+		\item Developed fermionic backpropagation, an efficient classical method for simulating large-scale unitary cluster Jastrow circuits. Derived analytical
+		reductions and implemented GPU-accelerated kernels to achieve a 70-fold speedup for circuits with up to 77 qubits and 3,500 two-qubit gates.
+		\item Built \textit{propaq}, a Heisenberg propagation package achieving runtimes competitive with state-of-the-art simulators while offering greater customizability, enabling circuit simulations in arbitrary bases with support for custom noise and truncation policies.
+		\item Investigated unitary basis transformations for improving error correction code performance in the presence of biased noise.
+		\item Analyzed the use of the canonical polyadic decomposition for pre-processing chemistry Hamiltonians to reduce time evolution costs.
+	\end{itemize}
+	}
+	\entry
+	{2025--2026}
+	{Honors Research Scholar}
+	{MSU Honors College/MSU-Q \textmd{(Advisor: Prof.~Ryan LaRose)}}
+	{\vspace{-10pt}
+	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
+	\item Developed a gateset-rotation algorithm for identifying unitary basis transformations to reduce non-Clifford synthesis cost for fault-tolerant quantum algorithms.
+	\item Extended the stabilizer formalism to rotated Clifford groups and explored the use of rotated stabilizer tableaux for efficient stabilizer simulation.
+	\item Investigated the utility of unitary basis transformations for Hamiltonian pre-processing in time evolution algorithms.
+	\end{itemize}
+	}
+	\entry 
+		{2024--Present}
+		{Undergraduate Research Assistant}
+		{Vermaas Lab, Plant Research Laboratory \textmd{(Advisor: Prof.~Josh Vermaas)}}
+		{\vspace{-10pt}
+		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
+			\item Simulated the effects of butanol and isobutanol on \textit{Clostridium acetobutylicum} and \textit{Zymomonas mobilis} membranes to characterize their impact on membrane dynamics.
+			\item Ran large-scale molecular dynamics simulations on high-performance computing clusters (40,000+ GPU hours and 30+\,TB of data) using NAMD.
+			\item Identified key membrane components contributing to alcohol tolerance through data analysis in Python.
+			\item Investigated the effect of the PDLP5 protein cap on water transport in PIP1;4 aquaporins via grid-steered molecular dynamics.
+		\end{itemize}
+		}
+\end{entrylist}
 \cvsect{CONFERENCES}
 \begin{entrylist}
 	\entry{2026 \\ \vspace{4pt}\color{gray} \textit{ACS, IL}}
@@ -217,50 +204,51 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 \vspace*{-7pt}
 \cvsect{Research Software \& Open Source}
 \begin{entrylist}
-	\entry{propaq \\ Python, Rust} 
+	\entry{Python\\ Rust} 
 		{propaq}
-		{\href{https://github.com/hkbelagali/propaq}{github.com}/\href{https://pypi.org/project/propaq/}{pypi.org}}
+		{\href{https://github.com/hkbelagali/propaq}{github.com}~\textbar~\href{https://pypi.org/project/propaq/}{pypi.org}}
 		{Creator and primary developer of \textit{propaq}, a Heisenberg propagation library for quantum circuit simulation.
 		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
 			\item Implemented thread-safe kernels and compact representation of Pauli and Majorana strings in Rust for efficient multi-threaded simulation.
-			\item Developed PyO3-based Python bindings integrating \textit{propaq} with Qiskit and Cirq for seamless workflows.
-			\item Built a low-overhead plugin system for custom noise/truncation policies in Python, Rust, C, and Julia.
+			\item Developed PyO3-based Python bindings integrating \textit{propaq} with Qiskit and Cirq.
+			\item Created a domain-specific language for Heisenberg propagation in custom operator bases.
 		\end{itemize}
 		}
-	\entry{ffsim \\ Python, Rust}
+	\entry{Python\\ Rust}
 		{ffsim}
 		{\href{https://github.com/Qiskit/ffsim/pull/684}{PR \#684}}
 		{Contributed to \textit{ffsim}, a Python package for simulating fermionic quantum systems. Co-author on the \textit{ffsim} paper (\href{https://quantum-journal.org/papers/q-2026-11-27-2287/}{\emph{Quantum} \textbf{10}, 2287 (2026)}).
 		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-			\item Implemented fermionic backpropagation (\href{https://arxiv.org/abs/2607.21337}{arXiv:2607.21337}) in \textit{ffsim} for fast UCJ ansatz simulation.
+			\item Generalized fermionic backpropagation to spin-unbalanced and spinless UCJ ans\"atze.
+			\item Implemented fermionic backpropagation (\href{https://arxiv.org/abs/2607.21337}{arXiv:2607.21337}) in \textit{ffsim} for fast UCJ ans\"atz simulation.
 			\item Created a JAX-based implementation for GPU-accelerated variational optimization.
 		\end{itemize}
 		}
 \entry
-	{QuTiP \\ Python}
+	{Python}
 	{Quantum Toolbox in Python (QuTiP)}
 	{\href{https://github.com/qutip/qutip/pull/2731}{PR \#2731}}
 	{Contributed to QuTiP: added support for returning eigenkets as a Qobj operator.}
-\entry
-	{aqua-blue \\ Python}
-	{aqua-blue}
-	{\href{https://github.com/jwjeffr/aqua-blue}{github.com}/\href{https://pypi.org/project/aqua-blue/}{pypi.org}}
-	{Secondary maintainer of aqua-blue, a Python package for building echo state networks.
-	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-	\item Implemented reservoir state time-lag, sparsity, and spectral radius to improve prediction accuracy.
-	\item Introduced timezone-aware datetime support for seamless interfacing with data pipelines.
-	\item Demonstrated forecasting capability on the quantum time evolution of Gaussian wave packets. 
-	\end{itemize}
-	}
-\entry
-	{tce-lib \\ Python}
-	{tce-lib}
-	{\href{https://github.com/MUEXLY/tce-lib/pull/77}{PR \#77}}
-	{Contributed to tce-lib, a Python package for tensorial cluster expansion models of concentrated alloys.
-	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-	\item Implemented lazy evaluation of Monte Carlo trajectories for efficient simulation on HPC clusters.
-	\end{itemize}
-		}
+% \entry
+% 	{aqua-blue \\ Python}
+% 	{aqua-blue}
+% 	{\href{https://github.com/jwjeffr/aqua-blue}{github.com}/\href{https://pypi.org/project/aqua-blue/}{pypi.org}}
+% 	{Secondary maintainer of aqua-blue, a Python package for building echo state networks.
+% 	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
+% 	\item Implemented reservoir state time-lag, sparsity, and spectral radius to improve prediction accuracy.
+% 	\item Introduced timezone-aware datetime support for seamless interfacing with data pipelines.
+% 	\item Demonstrated forecasting capability on the quantum time evolution of Gaussian wave packets. 
+% 	\end{itemize}
+% 	}
+% \entry
+% 	{tce-lib \\ Python}
+% 	{tce-lib}
+% 	{\href{https://github.com/MUEXLY/tce-lib/pull/77}{PR \#77}}
+% 	{Contributed to tce-lib, a Python package for tensorial cluster expansion models of concentrated alloys.
+% 	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
+% 	\item Implemented lazy evaluation of Monte Carlo trajectories for efficient simulation on HPC clusters.
+% 	\end{itemize}
+% 		}
 \end{entrylist}
 \vspace*{-7pt}
 \cvsect{HONORS AND AWARDS}
@@ -269,9 +257,9 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 	\item Hertz Fellowship -- First-round interviewee, 2027 fellowship cycle (top 10\% of applicants)
 	\item First place at MSU UURAF in the Engineering, Computer Science and Mathematics division (2026)
 	\item Wielenga Research Scholarship, Honors College (2025--2026) -- Awarded to 15--20 MSU students per year
-	\item Dean's List (Fall 2024, Spring 2025, Fall 2025, Spring 2026)
-	\item Senator Joe and Mary Conroy Endowed Scholarship, College of Engineering (2024) -- \$2,000
 	\item MSU President's Scholarship (2024) -- \$30,000
+	\item Senator Joe and Mary Conroy Endowed Scholarship, College of Engineering (2024) -- \$2,000
+	\item Dean's List (all semesters)
 \end{itemize}
 % \newpage
 	\cvsect{Research Communication}
@@ -284,7 +272,6 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 %----------------------------------------------------------------------------------------
 %	Projects
 %----------------------------------------------------------------------------------------
-\newpage
 \vspace*{-7pt}
 \cvsect{Selected Projects}
 \begin{entrylist}
@@ -293,7 +280,7 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 		{Hamiltonian Tensor Compression for Time Evolution on Quantum Computers}
 		{\href{https://github.com/hkbelagali/hamiltonian-tensor-compression}{github.com}}
 		{Extended my work on the canonical polyadic decomposition for factorizing chemistry Hamiltonians as part of CMSE 993: Graduate Tensor Networks taught by Prof. Ryan LaRose.}
-	\entry
+	\lastentry
 		{Python \\ Qiskit}
 		{Adiabatic Quantum Computation}
 		{\href{https://github.com/hkbelagali/Adiabatic-Quantum-Computation}{github.com}}
@@ -313,11 +300,11 @@ PhD applicant with research interests in quantum algorithms for time evolution, 
 	% 	{Langevin Monte Carlo}
 	% 	{\href{https://github.com/hkbelagali/Metropolis-Langevin-Algorithm}{github.com}}
 	% 	{Metropolis-adjusted Langevin algorithm for sampling from intractable probability distributions.}
-	\lastentry
-		{Python \\ OVITO, PyMOL}
-		{Genetic Annealing to Determine Protein Structures}
-		{\href{https://github.com/hkbelagali/Protein-Structure-Prediction}{github.com}}
-		{Monte Carlo Genetic Algorithm to determine protein structures through the optimization of Irbäck's off-lattice model energy equation (RMSD $<$ 3.0~\AA).}	
+	% \lastentry
+	% 	{Python \\ OVITO, PyMOL}
+	% 	{Genetic Annealing to Determine Protein Structures}
+	% 	{\href{https://github.com/hkbelagali/Protein-Structure-Prediction}{github.com}}
+	% 	{Monte Carlo Genetic Algorithm to determine protein structures through the optimization of Irbäck's off-lattice model energy equation (RMSD $<$ 3.0~\AA).}	
 	% \entry
 	% 	{Python \\ NumPy}
 	% 	{foldopt}
