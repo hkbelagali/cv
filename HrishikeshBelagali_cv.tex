@@ -75,11 +75,11 @@
 \cvsect{Research Interests}
 \vspace{-6pt}
 \begin{itemize}[noitemsep,topsep=0pt,parsep=1pt,partopsep=0pt, leftmargin=7pt]
-	\item Quantum simulation algorithms
-	\item Quantum algorithms for quantum chemistry
+	\item Quantum algorithms for molecular simulation
+	\item Quantum circuit simulation
 	\item Fault-tolerant quantum compilation
 	\item Quantum error correction
-	\item Quantum circuit simulation
+	\item Hybrid quantum-classical algorithms
 \end{itemize}
 \end{minipage}
 \hfill % Whitespace between
@@ -105,7 +105,7 @@
 		{Computer Science (B.S.)}
 		{Michigan State University Honors College}
 		{2024--2027 (expected) \\ 
-		Current GPA: 4.0 \\[4pt]
+		Current GPA: 4.0/4.0 \\[4pt]
 		\textbf{Relevant coursework:} Quantum Algorithms$^\dagger$, Tensor Networks$^\dagger$, Quantum Physics, Computational Foundations of Artificial Intelligence$^\dagger$, Linear Algebra 
 		\\\vspace*{-9pt}({\footnotesize $^\dagger$Graduate course})}
 \end{entrylist}
@@ -141,7 +141,7 @@
 	\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
 		\item Developed fermionic backpropagation, an efficient classical method for simulating large-scale unitary cluster Jastrow circuits. Derived analytical
 		reductions and implemented GPU-accelerated kernels to achieve a 70-fold speedup for circuits with up to 77 qubits and 3,500 two-qubit gates.
-		\item Built \textit{propaq}, a Heisenberg propagation package achieving runtimes competitive with state-of-the-art simulators while offering greater customizability, enabling circuit simulations in arbitrary bases with support for custom noise and truncation policies.
+		\item Built \textit{propaq}, a Heisenberg propagation package achieving runtimes competitive with state-of-the-art simulators while supporting custom operator bases, noise models, and truncation policies through a domain-specific language.
 		\item Investigated unitary basis transformations for improving error correction code performance in the presence of biased noise.
 		\item Analyzed the use of the canonical polyadic decomposition for pre-processing chemistry Hamiltonians to reduce time evolution costs.
 	\end{itemize}
@@ -209,7 +209,7 @@
 		{\href{https://github.com/hkbelagali/propaq}{github.com}~\textbar~\href{https://pypi.org/project/propaq/}{pypi.org}}
 		{Creator and primary developer of \textit{propaq}, a Heisenberg propagation library for quantum circuit simulation.
 		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
-			\item Implemented thread-safe kernels and compact representation of Pauli and Majorana strings in Rust for efficient multi-threaded simulation.
+			\item Implemented thread-safe kernels and compact representations of Pauli and Majorana strings in Rust for efficient multithreaded simulation.
 			\item Developed PyO3-based Python bindings integrating \textit{propaq} with Qiskit and Cirq.
 			\item Created a domain-specific language for Heisenberg propagation in custom operator bases.
 		\end{itemize}
@@ -220,7 +220,7 @@
 		{Contributed to \textit{ffsim}, a Python package for simulating fermionic quantum systems. Co-author on the \textit{ffsim} paper (\href{https://quantum-journal.org/papers/q-2026-11-27-2287/}{\emph{Quantum} \textbf{10}, 2287 (2026)}).
 		\begin{itemize}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt, leftmargin=7pt]
 			\item Generalized fermionic backpropagation to spin-unbalanced and spinless UCJ ans\"atze.
-			\item Implemented fermionic backpropagation (\href{https://arxiv.org/abs/2607.21337}{arXiv:2607.21337}) in \textit{ffsim} for fast UCJ ans\"atz simulation.
+			\item Implemented fermionic backpropagation (\href{https://arxiv.org/abs/2607.21337}{arXiv:2607.21337}) in \textit{ffsim} for simulating UCJ ans\"atze.
 			\item Created a JAX-based implementation for GPU-accelerated variational optimization.
 		\end{itemize}
 		}
